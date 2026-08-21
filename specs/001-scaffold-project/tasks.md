@@ -121,9 +121,9 @@ None (see **Tests** note at top): verification is the manual smoke sequence belo
 
 **Purpose**: Final definition-of-done gate, executed for real (maps to plan.md Phase 6; constitution I and III).
 
-- [ ] T020 Execute quickstart.md Scenarios 1–2 from a clean copy of tracked files (fresh clone or `git archive` export), following only the README instructions: venv → `pip install -r requirements.txt` → `func start` → both curl variants return the expected 200 bodies (FR-004; SC-001, SC-004)
-- [ ] T021 Execute quickstart.md Scenarios 3–4: repeat the secrets scan over tracked files (Scenario 3) and run `pip install -r requirements-dev.txt && ruff check . && ruff format --check .` with both commands exiting 0 (FR-005, SC-002; constitution III quality gate)
-- [ ] T022 Final consistency sweep: confirm the tracked-file set matches the invariant in data-model.md, confirm SC-003 (every chaptered command was executed for real during this feature), stop the host with Ctrl-C, and confirm no Azure resources were created (nothing to clean up) (constitution IV; plan.md Phase 6)
+- [x] T020 Execute quickstart.md Scenarios 1–2 from a clean copy of tracked files (fresh clone or `git archive` export), following only the README instructions: venv → `pip install -r requirements.txt` → `func start` → both curl variants return the expected 200 bodies (FR-004; SC-001, SC-004)
+- [x] T021 Execute quickstart.md Scenarios 3–4: repeat the secrets scan over tracked files (Scenario 3) and run `pip install -r requirements-dev.txt && ruff check . && ruff format --check .` with both commands exiting 0 (FR-005, SC-002; constitution III quality gate)
+- [x] T022 Final consistency sweep: confirm the tracked-file set matches the invariant in data-model.md, confirm SC-003 (every chaptered command was executed for real during this feature), stop the host with Ctrl-C, and confirm no Azure resources were created (nothing to clean up) (constitution IV; plan.md Phase 6)
 
 ---
 
