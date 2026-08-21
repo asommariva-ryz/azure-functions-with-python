@@ -35,10 +35,10 @@ Single Azure Functions project at repository root: `function_app.py`,
 
 **Purpose**: Make configuration observable: one new handler reading `GreetingWord` from the environment at request time, default fallback when unset.
 
-- [ ] T001 Edit `function_app.py`: add `import os` to the import block and append the `ConfiguredGreeting` handler exactly as pinned in contracts/http-endpoints.md endpoint 3 / research.md D1 (route `configured-greeting`, reads `os.environ.get("GreetingWord")` at request time, falls back to documented default); `HttpExample` and `Greet` stay byte-identical (FR-002, FR-003)
-- [ ] T002 Edit `local.settings.json.example`: add `"GreetingWord": "CHANGE_ME"` inside `Values`; keep all existing keys untouched (FR-004)
-- [ ] T003 Local smoke per quickstart Scenario 2: copy twin → real file, `func start`, run route matrix; requests #1–#3 byte-identical to REQ-02 contract, #4 (`GET /api/configured-greeting`) returns the CHANGE_ME response (US1, FR-003)
-- [ ] T004 Run `ruff check . && ruff format --check .`; both pass; commit phase work with concept-describing message (FR-007)
+- [x] T001 Edit `function_app.py`: add `import os` to the import block and append the `ConfiguredGreeting` handler exactly as pinned in contracts/http-endpoints.md endpoint 3 / research.md D1 (route `configured-greeting`, reads `os.environ.get("GreetingWord")` at request time, falls back to documented default); `HttpExample` and `Greet` stay byte-identical (FR-002, FR-003)
+- [x] T002 Edit `local.settings.json.example`: add `"GreetingWord": "CHANGE_ME"` inside `Values`; keep all existing keys untouched (FR-004)
+- [x] T003 Local smoke per quickstart Scenario 2: copy twin → real file, `func start`, run route matrix; requests #1–#3 byte-identical to REQ-02 contract, #4 (`GET /api/configured-greeting`) returns the CHANGE_ME response (US1, FR-003)
+- [x] T004 Run `ruff check . && ruff format --check .`; both pass; commit phase work with concept-describing message (FR-007)
 
 **Checkpoint**: Three routes served; new endpoint reflects setting value; lint green.
 
