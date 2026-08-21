@@ -37,8 +37,8 @@ Structure Decision.
 
 **Purpose**: Confirm the toolchain and starting state before any scaffolding (maps to plan.md Phase 1 preconditions).
 
-- [ ] T001 Verify toolchain prerequisites at repo root: `python3.11 --version` prints 3.11.x (reference: 3.11.16) and `func --version` prints 4.x (reference: 4.13.0); record both outputs for reuse in `docs/01-scaffold-project.md` (supports SC-003; spec edge case 2)
-- [ ] T002 [P] Confirm clean starting state on branch `REQ-01-scaffold-project`: `git status --short` shows no unrelated changes, and the pre-existing root `.gitignore` already ignores `local.settings.json`, `.env`, and `.venv/` (plan.md Project Structure; research.md D5)
+- [x] T001 Verify toolchain prerequisites at repo root: `python3.11 --version` prints 3.11.x (reference: 3.11.16) and `func --version` prints 4.x (reference: 4.13.0); record both outputs for reuse in `docs/01-scaffold-project.md` (supports SC-003; spec edge case 2)
+- [x] T002 [P] Confirm clean starting state on branch `REQ-01-scaffold-project`: `git status --short` shows no unrelated changes, and the pre-existing root `.gitignore` already ignores `local.settings.json`, `.env`, and `.venv/` (plan.md Project Structure; research.md D5)
 
 ---
 
@@ -48,9 +48,9 @@ Structure Decision.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Run `func init . --python --worker-runtime python` at repo root; confirm the generated v2-model artifacts exist exactly as listed in plan.md: `function_app.py`, `host.json`, `requirements.txt`, `local.settings.json`, `.vscode/extensions.json` (FR-001)
-- [ ] T004 Append `.python_packages/` to the root `.gitignore`; verify `func init` left the pre-existing curated entries untouched (research.md D5; plan.md Phase 1)
-- [ ] T005 [P] Run `func new --name HttpExample --template "HTTP trigger" --language python --authlevel anonymous`; confirm the decorated handler was appended into `function_app.py` (route `HttpExample`, `@app.route` decorator, no per-function folder) and capture these FR-009 programming-model facts for the documentation tasks (plan.md Phase 2; research.md D2)
+- [x] T003 Run `func init . --python --worker-runtime python` at repo root; confirm the generated v2-model artifacts exist exactly as listed in plan.md: `function_app.py`, `host.json`, `requirements.txt`, `local.settings.json`, `.vscode/extensions.json` (FR-001)
+- [x] T004 Append `.python_packages/` to the root `.gitignore`; verify `func init` left the pre-existing curated entries untouched (research.md D5; plan.md Phase 1)
+- [x] T005 [P] Run `func new --name HttpExample --template "HTTP trigger" --language python --authlevel anonymous`; confirm the decorated handler was appended into `function_app.py` (route `HttpExample`, `@app.route` decorator, no per-function folder) and capture these FR-009 programming-model facts for the documentation tasks (plan.md Phase 2; research.md D2)
 
 **Checkpoint**: Function App exists with exactly one HTTP-triggered function (`HttpExample`); host not yet started.
 
