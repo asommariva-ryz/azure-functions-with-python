@@ -48,9 +48,9 @@ Single Azure Functions project at repository root: `function_app.py`,
 
 **Purpose**: Re-confirm on final code every behavior the chapter will document; capture verbatim outputs.
 
-- [ ] T005 Restart-required semantics + empty string per quickstart Scenario 3 and Scenario 4.1: edit `GreetingWord` while host runs → no change → restart → change visible; set `""` → restart → DEFAULT response applies (observed behavior per research D5, correcting the spec's present-but-empty hypothesis) (US1)
-- [ ] T006 Failure modes per Scenario 4.2/4.3: invalid JSON in local settings → capture exact startup error lines verbatim → restore valid file; missing `Values` key → capture exact startup error lines → restore (US2)
-- [ ] T007 Shell-export precedence demonstration per research D9 (export `GreetingWord` in shell, start host, observe exported value wins) for the chapter's advanced note; record all Phase 2 outputs verbatim for T008 (US2)
+- [x] T005 Restart-required semantics + empty string per quickstart Scenario 3 and Scenario 4.1: edit `GreetingWord` while host runs → no change → restart → change visible; set `""` → restart → DEFAULT response applies (observed behavior per research D5, correcting the spec's present-but-empty hypothesis) (US1)
+- [x] T006 Failure modes per Scenario 4.2/4.3: invalid JSON in local settings → capture exact startup error lines verbatim → restore valid file; missing `Values` key → capture exact startup error lines → restore (US2)
+- [x] T007 Shell-export precedence demonstration per research D9 (export `GreetingWord` in shell, start host, observe exported value wins) for the chapter's advanced note; record all Phase 2 outputs verbatim for T008 (US2)
 
 **Checkpoint**: Every documented edge case has fresh captured evidence on final code.
 
