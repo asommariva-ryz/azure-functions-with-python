@@ -1,0 +1,24 @@
+
+
+Azure Functions Core Tools
+Core Tools Version:       4.13.0+dd0daba7f6fc9380ab5a74c37ad1c372740bee2e (64-bit)
+Function Runtime Version: 4.1051.300.26316
+
+[2026-08-21T16:21:12.496Z] Worker process started and initialized.
+
+Functions:
+
+	ConfiguredGreeting:  http://localhost:7071/api/configured-greeting
+
+	Greet:  http://localhost:7071/api/greet/{name}
+
+	HttpExample:  http://localhost:7071/api/HttpExample
+
+For detailed output, run func with --verbose flag.
+[2026-08-21T16:21:21.074Z] Executing 'Functions.HttpExample' (Reason='This function was programmatically called via the host APIs.', Id=f59beb69-0a5f-487c-a01a-ffc3b2579c31)
+[2026-08-21T16:21:21.097Z] Python HTTP trigger function processed a request.
+[2026-08-21T16:21:21.104Z] Executed 'Functions.HttpExample' (Succeeded, Id=f59beb69-0a5f-487c-a01a-ffc3b2579c31, Duration=42ms)
+[2026-08-21T16:21:21.125Z] Executing 'Functions.Greet' (Reason='This function was programmatically called via the host APIs.', Id=6d1ed5ab-a54b-4cd0-a2d9-1e09d20e69c1)
+[2026-08-21T16:21:21.127Z] Executed 'Functions.Greet' (Succeeded, Id=6d1ed5ab-a54b-4cd0-a2d9-1e09d20e69c1, Duration=2ms)
+[2026-08-21T16:21:21.138Z] Executing 'Functions.ConfiguredGreeting' (Reason='This function was programmatically called via the host APIs.', Id=f56cfd09-1042-4b07-8c38-5dbfef8cdb23)
+[2026-08-21T16:21:21.140Z] Executed 'Functions.ConfiguredGreeting' (Succeeded, Id=f56cfd09-1042-4b07-8c38-5dbfef8cdb23, Duration=1ms)

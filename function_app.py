@@ -1,4 +1,5 @@
 import logging
+import os
 
 import azure.functions as func
 
@@ -36,4 +37,12 @@ def Greet(req: func.HttpRequest) -> func.HttpResponse:
     name = req.route_params.get("name")
     return func.HttpResponse(
         f"Hello, {name}! This response came from the Greet function."
+    )
+
+
+@app.route(route="configured-greeting", auth_level=func.AuthLevel.ANONYMOUS)
+def ConfiguredGreeting(req: func.HttpRequest) -> func.HttpResponse:
+    word = os.environ.get("GreetingWord", "Hello")
+    return func.HttpResponse(
+        f"{word}! This response came from the ConfiguredGreeting function."
     )
