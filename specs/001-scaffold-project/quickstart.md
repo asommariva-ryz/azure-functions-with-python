@@ -27,12 +27,16 @@ directory (or use a fresh clone) so nothing untracked leaks in.
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+cp local.settings.json.example local.settings.json
 func start
 ```
 
 Expected: host logs show `Worker process started and initialized.` and a
 Functions listing containing `HttpExample: http://localhost:7071/api/HttpExample`,
 typically within seconds (~4 s observed).
+
+> The `cp` step is required: without `local.settings.json` the host fails with
+> "Can't determine project language" (discovered during T015).
 
 > Note: a log line saying "Python 3.9 reached EOL" may appear even with a
 > 3.11 venv — Core Tools is looking at the system `python3`, not your venv
