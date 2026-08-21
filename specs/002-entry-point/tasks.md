@@ -48,9 +48,9 @@ Decision.
 
 **Purpose**: Every documented route exercised with a real request before any prose is written (FR-003, SC-003).
 
-- [ ] T004 Start host in background (`func start`, venv active); confirm startup listing shows BOTH functions with their URLs (`HttpExample: .../api/HttpExample`, `Greet: .../api/greet/{name}`); kill host afterwards (US1, US3)
-- [ ] T005 Execute the full request matrix from quickstart.md Scenario 2 against the running host: GET `/api/HttpExample?name=Tutorial` → 200 contracted body; GET `/api/HttpExample` → 200 contracted body; GET `/api/greet/Alice` → 200 self-identifying body; GET `/api/greet` → 404 empty; GET `/api/nosuchroute` → 404 empty; plus research.md's URL-decoding probe `GET /api/greet/Alice%20B` → 200 decoded body; confirm host log shows `Executing 'Functions.<Name>'` per request (US1, SC-001)
-- [ ] T006 Record every request + observed status/body/log line in `specs/002-entry-point/verification-log.md` dated today (SC-003)
+- [x] T004 Start host in background (`func start`, venv active); confirm startup listing shows BOTH functions with their URLs (`HttpExample: .../api/HttpExample`, `Greet: .../api/greet/{name}`); kill host afterwards (US1, US3)
+- [x] T005 Execute the full request matrix from quickstart.md Scenario 2 against the running host: GET `/api/HttpExample?name=Tutorial` → 200 contracted body; GET `/api/HttpExample` → 200 contracted body; GET `/api/greet/Alice` → 200 self-identifying body; GET `/api/greet` → 404 empty; GET `/api/nosuchroute` → 404 empty; plus research.md's URL-decoding probe `GET /api/greet/Alice%20B` → 200 decoded body; confirm host log shows `Executing 'Functions.<Name>'` per request (US1, SC-001)
+- [x] T006 Record every request + observed status/body/log line in `specs/002-entry-point/verification-log.md` dated today (SC-003)
 
 **Checkpoint**: All five requests return contracted responses; evidence logged.
 
