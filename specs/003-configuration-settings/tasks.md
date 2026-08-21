@@ -78,8 +78,8 @@ Single Azure Functions project at repository root: `function_app.py`,
 
 **Purpose**: Execute quickstart scenarios 1–8 for real; record evidence.
 
-- [ ] T012 Clean-checkout simulation (Scenario 1): `git archive HEAD | tar -x -C <tmpdir>` → venv → install → zero-manual-edit twin copy → `func start` → three routes listed and served (SC-001)
-- [ ] T013 Gates: full route matrix byte-exact comparisons (Scenario 2); configuration change cycle (Scenario 3); excerpt fidelity diff of chapter python blocks vs committed code (Scenario 5); self-check answer key vs live app (Scenario 6); `ruff check . && ruff format --check .` (Scenario 7); secrets scan over tracked files (Scenario 8) — write `specs/003-configuration-settings/verification-log.md` documenting every executed request and observation (SC-002, SC-003, SC-004)
-- [ ] T014 Kill background hosts, verify port 7071 free, working tree fully committed on feature branch (constitution workflow §1)
+- [x] T012 Clean-checkout simulation (Scenario 1): `git archive HEAD | tar -x -C <tmpdir>` → venv → install → zero-manual-edit twin copy → `func start` → three routes listed and served (SC-001)
+- [x] T013 Gates: full route matrix byte-exact comparisons (Scenario 2); configuration change cycle (Scenario 3); excerpt fidelity diff of chapter python blocks vs committed code (Scenario 5); self-check answer key vs live app (Scenario 6); `ruff check . && ruff format --check .` (Scenario 7); secrets scan over tracked files (Scenario 8) — write `specs/003-configuration-settings/verification-log.md` documenting every executed request and observation (SC-002, SC-003, SC-004)
+- [x] T014 Kill background hosts, verify port 7071 free, working tree fully committed on feature branch (constitution workflow §1)
 
 **Checkpoint**: All gates green = feature done.
