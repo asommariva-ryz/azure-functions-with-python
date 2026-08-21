@@ -47,15 +47,31 @@ a live smoke test before "done".
   entry point (what it teaches, prerequisites, run, cleanup).
 - Beginner audience: explain every non-obvious step; no unexplained jargon.
 
-## Project layout (target)
+## Project layout (actual, after REQ-01 scaffold)
+
+The v2 Python programming model keeps all handlers in the entry-point file;
+`func new` appends decorated functions to `function_app.py` (no
+per-function folders). Current state:
 
 ```
-function_app.py        # entry point: app + route decorators
+function_app.py        # entry point: app = func.FunctionApp() + @app.route handlers
+host.json              # Functions host config (v2.0 schema, extension bundle [4.*, 5.0.0))
+local.settings.json.example  # committed twin; readers copy it to gitignored local.settings.json
+requirements.txt       # pinned runtime deps (azure-functions==1.25.0)
+requirements-dev.txt   # pinned dev deps (ruff==0.16.4)
+.python-version        # pins 3.11.16
+docs/                  # tutorial chapters (01-...md)
+tests/                 # empty until the first testable logic arrives
+```
+
+## Project layout (future target)
+
+As chapters add behavior, handlers move out of `function_app.py` toward:
+
+```
 functions/             # function handlers (one module per chapter topic)
 shared/                # small helpers reused by functions
-tests/                 # pytest unit tests
-docs/                  # tutorial chapters (01-...md)
-local.settings.json.example
-requirements.txt       # pinned dependencies
-.python-version
 ```
+
+Introduce those directories only when a second handler/helper actually
+exists; update this section in the same change.

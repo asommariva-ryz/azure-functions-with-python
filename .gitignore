@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 *.egg-info/
 .pytest_cache/
+.python_packages/
 
 # Node (opencode tooling, azurite)
 node_modules/
