@@ -60,10 +60,10 @@ Decision.
 
 **Purpose**: The deliverable itself — beginner chapter grounded in proven behavior.
 
-- [ ] T007 Write `docs/02-entry-point.md` sections 1–4 following chapter-01 conventions (numbered sections, commands + verbatim outputs, "What just happened" boxes): what we'll build, prerequisites recap, adding the Greet function (with teaching justification restated per FR-004), run + full request matrix with captured outputs (US1, FR-002)
-- [ ] T008 [P] Write chapter sections 5–7: line-by-line walkthrough of `function_app.py` with excerpts copied byte-for-byte from the committed file (imports, logger, `app = func.FunctionApp()`, decorator anatomy, handler signature, response construction); every non-obvious term defined at first use (FR-006, FR-007, SC-002)
-- [ ] T009 [P] Write chapter sections 8–10: conceptual host-loading explanation grounded ONLY in observable startup listing + per-request log lines from Phase 2 (FR-005); the four edge cases as observed in research.md D7 with real messages (404 unknown route, duplicate-route conflict, index failure, EOL log quirk); predict-then-verify self-check exercise + answer key solvable from the chapter alone (FR-010, SC-005, US4)
-- [ ] T010 Verify every python excerpt in the chapter matches the committed file byte-for-byte (diff or scripted extraction); fix any drift found (SC-002)
+- [x] T007 Write `docs/02-entry-point.md` sections 1–4 following chapter-01 conventions (numbered sections, commands + verbatim outputs, "What just happened" boxes): what we'll build, prerequisites recap, adding the Greet function (with teaching justification restated per FR-004), run + full request matrix with captured outputs (US1, FR-002)
+- [x] T008 [P] Write chapter sections 5–7: line-by-line walkthrough of `function_app.py` with excerpts copied byte-for-byte from the committed file (imports, logger, `app = func.FunctionApp()`, decorator anatomy, handler signature, response construction); every non-obvious term defined at first use (FR-006, FR-007, SC-002)
+- [x] T009 [P] Write chapter sections 8–10: conceptual host-loading explanation grounded ONLY in observable startup listing + per-request log lines from Phase 2 (FR-005); the four edge cases as observed in research.md D7 with real messages (404 unknown route, duplicate-route conflict, index failure, EOL log quirk); predict-then-verify self-check exercise + answer key solvable from the chapter alone (FR-010, SC-005, US4)
+- [x] T010 Verify every python excerpt in the chapter matches the committed file byte-for-byte (diff or scripted extraction); fix any drift found (SC-002)
 
 **Checkpoint**: Chapter complete; documents only proven behavior; excerpts exact.
 
