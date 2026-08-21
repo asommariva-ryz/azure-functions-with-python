@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "azureFunctions",
+            "request": "launch",
+            "name": "Azure Functions Debug",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "stopAllInstances": true
+        }
+    ]
+}

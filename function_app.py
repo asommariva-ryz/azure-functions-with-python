@@ -1,7 +1,9 @@
+import json
 import logging
 import os
 
 import azure.functions as func
+import requests
 
 logger = logging.getLogger(__name__)
 
@@ -46,3 +48,30 @@ def ConfiguredGreeting(req: func.HttpRequest) -> func.HttpResponse:
     return func.HttpResponse(
         f"{word}! This response came from the ConfiguredGreeting function."
     )
+
+
+@app.route(route="external-data", auth_level=func.AuthLevel.ANONYMOUS)
+def ExternalData(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        response = requests.get("https://httpbin.org/get", timeout=5)
+        data = response.json()
+        return func.HttpResponse(
+            json.dumps(
+                {
+                    "source": "requests",
+                    "fetched": data,
+                }
+            ),
+            mimetype="application/json",
+        )
+    except requests.exceptions.RequestException as e:
+        return func.HttpResponse(
+            json.dumps(
+                {
+                    "source": "requests",
+                    "error": str(e),
+                }
+            ),
+            mimetype="application/json",
+            status_code=200,
+        )
