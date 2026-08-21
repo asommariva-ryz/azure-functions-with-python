@@ -146,6 +146,14 @@ this exact pattern:
 - declaration: a decorator above a plain Python function,
 - route: `"HttpExample"` → the URL path `/api/HttpExample`.
 
+> **One honest footnote:** the raw template ships with two unused imports
+> (`datetime`, `json`) and logs through Python's root logger. This repository
+> runs `ruff` as a quality gate (see `requirements-dev.txt` and `ruff.toml`),
+> so the committed `function_app.py` is the template *after a small tidy-up*:
+> unused imports removed, imports sorted, and logging done through a module
+> logger (`logger = logging.getLogger(__name__)`). The function's behavior is
+> exactly what `func new` generates.
+
 Read the handler body top to bottom: it looks for `name` in the URL query
 string (then in a JSON body as fallback). If it finds a name it returns
 `Hello, <name>. This HTTP triggered function executed successfully.`;
@@ -390,6 +398,7 @@ for at this stage:
 | `local.settings.json.example` | Placeholder twin of your personal settings; copy it to `local.settings.json` |
 | `requirements.txt` | Pinned runtime dependencies (`azure-functions==1.25.0`; commented OpenTelemetry block saved for later chapters) |
 | `requirements-dev.txt` | Pinned developer-only tools (`ruff==0.16.4`, our lint/format gate) |
+| `ruff.toml` | Configuration for the ruff gate (keeps tutorial prose out of code checks) |
 | `.python-version` | Pins the exact interpreter: `3.11.16` |
 | `.gitignore` | Keeps secrets, venvs, caches and emulator data out of git |
 | `.vscode/extensions.json` | Editor extension recommendation |

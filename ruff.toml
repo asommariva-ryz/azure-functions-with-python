@@ -1,0 +1,4 @@
+# Ruff configuration (lint + format gate, see AGENTS.md).
+# `docs/` contains tutorial prose with illustrative snippets; it is not code
+# and stays out of the code-quality gate.
+extend-exclude = ["docs"]
