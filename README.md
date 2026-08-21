@@ -1,0 +1,73 @@
+# Azure Functions with Python — a beginner tutorial
+
+This repository teaches **Azure Functions with Python**, one small step at a
+time. It is written for readers who are new to *both* Python and Azure: every
+command is shown, and every generated file is explained in plain language in
+the [chapters](docs/).
+
+## What this teaches (so far)
+
+| Chapter | What you learn |
+|---------|----------------|
+| [01 — Scaffold the project](docs/01-scaffold-project.md) | Create an Azure Functions project with the official CLI, run an HTTP function locally, and understand every file that was generated |
+
+Later chapters will add storage, timers, deployment to Azure, and more — each
+one building on the previous chapter's working project.
+
+## Prerequisites
+
+- **Python 3.11**, available as the command `python3.11`
+  (check: `python3.11 --version`; this tutorial was built and verified with
+  3.11.16).
+- **Azure Functions Core Tools 4.x**, the command `func`
+  (check: `func --version`; verified with 4.13.0).
+- A macOS or Linux-style shell. On Windows, use PowerShell and adapt the
+  shell-specific commands (`source .venv/bin/activate` becomes
+  `.venv\Scripts\Activate.ps1`; paths use `\` instead of `/`).
+- `curl` for the smoke request (or any browser).
+- You do **not** need an Azure account or Azurite for chapter 01 — everything
+  runs on your machine.
+
+## Setup and run (chapter 01)
+
+```bash
+# 1. Get the code and enter the folder
+git clone <this-repo>
+cd azure-functions-with-python
+
+# 2. Create an isolated Python environment ("venv") inside the project
+python3.11 -m venv .venv
+source .venv/bin/activate
+
+# 3. Install the pinned dependencies
+pip install -r requirements.txt
+
+# 4. Create your personal local settings file (never committed — see chapter)
+cp local.settings.json.example local.settings.json
+
+# 5. Start the local Functions host
+func start
+```
+
+With the host running, open
+<http://localhost:7071/api/HttpExample?name=YourName> in a browser, or:
+
+```bash
+curl "http://localhost:7071/api/HttpExample?name=YourName"
+```
+
+You should see: `Hello, YourName. This HTTP triggered function executed successfully.`
+
+Stop the host with `Ctrl-C`.
+
+## Cloud deployment
+
+Not yet — everything above runs locally on your machine. Deploying to Azure
+arrives in a later chapter, which will also cover what it costs and how to
+clean up afterwards.
+
+## Cleanup
+
+Nothing to clean up yet: no cloud resources have been created, and stopping
+the host (`Ctrl-C`) is all there is to do. Later chapters that create billable
+Azure resources will come with their own cleanup instructions.

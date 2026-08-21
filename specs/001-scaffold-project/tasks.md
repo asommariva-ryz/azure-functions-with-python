@@ -68,10 +68,10 @@ None (see **Tests** note at top): verification is the manual smoke sequence belo
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Create the isolated environment and install runtime dependencies at repo root: `python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`; confirm the install succeeds into `.venv` (FR-003 installability; exact pins land in US3)
-- [ ] T007 [US1] Start the local host with `func start`; confirm logs show `Worker process started and initialized.` and a Functions listing containing `HttpExample: http://localhost:7071/api/HttpExample` (~4 s startup observed in research.md) (FR-004)
-- [ ] T008 [US1] Execute the contract checks from contracts/http-endpoint.md against the running host: `curl -i "http://localhost:7071/api/HttpExample?name=Tutorial"` → HTTP 200, body `Hello, Tutorial. This HTTP triggered function executed successfully.`; `curl -i "http://localhost:7071/api/HttpExample"` → HTTP 200, body starting `This HTTP triggered function executed successfully. Pass a name` (FR-004)
-- [ ] T009 [US1] While the host is up, reproduce the three spec edge cases and capture evidence for the chapter: (a) attempt a second `func start` to trigger the port-7071 bind error, then demonstrate the `func start --port 7072` workaround; (b) observe the harmless "Python 3.9 reached EOL" log line and confirm the venv interpreter with `python --version` inside the activated venv; (c) run `which python` to show it points into `.venv` (research.md Q1–Q3; feeds T017; SC-003)
+- [x] T006 [US1] Create the isolated environment and install runtime dependencies at repo root: `python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`; confirm the install succeeds into `.venv` (FR-003 installability; exact pins land in US3)
+- [x] T007 [US1] Start the local host with `func start`; confirm logs show `Worker process started and initialized.` and a Functions listing containing `HttpExample: http://localhost:7071/api/HttpExample` (~4 s startup observed in research.md) (FR-004)
+- [x] T008 [US1] Execute the contract checks from contracts/http-endpoint.md against the running host: `curl -i "http://localhost:7071/api/HttpExample?name=Tutorial"` → HTTP 200, body `Hello, Tutorial. This HTTP triggered function executed successfully.`; `curl -i "http://localhost:7071/api/HttpExample"` → HTTP 200, body starting `This HTTP triggered function executed successfully. Pass a name` (FR-004)
+- [x] T009 [US1] While the host is up, reproduce the three spec edge cases and capture evidence for the chapter: (a) attempt a second `func start` to trigger the port-7071 bind error, then demonstrate the `func start --port 7072` workaround; (b) observe the harmless "Python 3.9 reached EOL" log line and confirm the venv interpreter with `python --version` inside the activated venv; (c) run `which python` to show it points into `.venv` (research.md Q1–Q3; feeds T017; SC-003)
 
 **Checkpoint**: User Story 1 works end-to-end — code → running host → observable greeting. Commands are executed directly here; the README-following variant of the same flow is re-run in Phase 6 to satisfy SC-001.
 
@@ -87,12 +87,12 @@ None (see **Tests** note at top): verification is the manual smoke sequence belo
 
 ### Implementation for User Story 3
 
-- [ ] T010 [P] [US3] Commit `.python-version` containing the single line `3.11.16` (FR-002; research.md D3)
-- [ ] T011 [P] [US3] Pin `requirements.txt` to `azure-functions==1.25.0`, keeping the tool's commented OpenTelemetry block for later chapters (FR-003; research.md D4)
-- [ ] T012 [P] [US3] Create `requirements-dev.txt` containing `ruff==0.16.4` and verify it installs with `pip install -r requirements-dev.txt` (dev-only lint gate; justification in plan.md Phase 3 per constitution V) (FR-003)
-- [ ] T013 [P] [US3] Create `local.settings.json.example` mirroring the generated `local.settings.json` structure with placeholder-safe values, keeping `AzureWebJobsStorage: "UseDevelopmentStorage=true"` unchanged (emulator directive, not a secret) (FR-005; research.md D5/D6)
-- [ ] T014 [US3] Verify secrets hygiene per quickstart.md Scenario 3: `git status --short` does not list `local.settings.json`; `git ls-files | grep local` lists only `local.settings.json.example`; the quickstart secret-pattern grep over tracked files finds no `AccountKey` or `*.core.windows.net` connection strings (FR-005, SC-002)
-- [ ] T015 [US3] Reproducibility dry-run (SC-004): export only tracked files to a temp directory (`git archive HEAD | tar -x -C "$TMPDIR/fresh"`), run venv → `pip install -r requirements.txt` → `func start` → both T008 curl variants, confirm identical behavior, then delete the temp directory (US3 independent test; plan.md Phase 6 mechanics)
+- [x] T010 [P] [US3] Commit `.python-version` containing the single line `3.11.16` (FR-002; research.md D3)
+- [x] T011 [P] [US3] Pin `requirements.txt` to `azure-functions==1.25.0`, keeping the tool's commented OpenTelemetry block for later chapters (FR-003; research.md D4)
+- [x] T012 [P] [US3] Create `requirements-dev.txt` containing `ruff==0.16.4` and verify it installs with `pip install -r requirements-dev.txt` (dev-only lint gate; justification in plan.md Phase 3 per constitution V) (FR-003)
+- [x] T013 [P] [US3] Create `local.settings.json.example` mirroring the generated `local.settings.json` structure with placeholder-safe values, keeping `AzureWebJobsStorage: "UseDevelopmentStorage=true"` unchanged (emulator directive, not a secret) (FR-005; research.md D5/D6)
+- [x] T014 [US3] Verify secrets hygiene per quickstart.md Scenario 3: `git status --short` does not list `local.settings.json`; `git ls-files | grep local` lists only `local.settings.json.example`; the quickstart secret-pattern grep over tracked files finds no `AccountKey` or `*.core.windows.net` connection strings (FR-005, SC-002)
+- [x] T015 [US3] Reproducibility dry-run (SC-004): export only tracked files to a temp directory (`git archive HEAD | tar -x -C "$TMPDIR/fresh"`), run venv → `pip install -r requirements.txt` → `func start` → both T008 curl variants, confirm identical behavior, then delete the temp directory (US3 independent test; plan.md Phase 6 mechanics)
 
 **Checkpoint**: The environment rebuilds from tracked files alone.
 
@@ -108,10 +108,10 @@ None (see **Tests** note at top): verification is the manual smoke sequence belo
 
 ### Implementation for User Story 2
 
-- [ ] T016 [P] [US2] Write `README.md` skeleton: what the tutorial teaches, prerequisites (Python 3.11 available as `python3.11`, Core Tools 4.x, macOS/Linux shell with Windows-adaptation note), the exact setup/run commands from T006–T007, an explicit statement that cloud deployment comes in a later chapter, and a cleanup note pointing forward (FR-006; constitution V; research.md D8)
-- [ ] T017 [P] [US2] Write `docs/01-scaffold-project.md`: explain every executed command (T001, T003, T005–T009) and every tracked file in plain language for readers with no prior Python or Azure experience; include the three edge cases evidenced in T009 and the harmless "Python 3.9 reached EOL" warning; embed the FR-009 programming-model facts (entry point `function_app.py`, decorator declarations, route `HttpExample`) (FR-007, FR-009; research.md D2/D8, Q1–Q3)
-- [ ] T018 [P] [US2] Update `AGENTS.md` project-layout section to describe the actual v2 scaffold (entry point `function_app.py`; no `functions/` directory yet) while keeping the future target layout visible (FR-008; plan.md Phase 5; research.md D8)
-- [ ] T019 [US2] Cross-check documentation completeness: compare the chapter's explained-file list against `git ls-files` so every tracked file at this stage is accounted for, and confirm every command shown in the chapter was actually executed in T001–T018 and produced the documented output (spec US2 acceptance scenarios 1–2; SC-003)
+- [x] T016 [P] [US2] Write `README.md` skeleton: what the tutorial teaches, prerequisites (Python 3.11 available as `python3.11`, Core Tools 4.x, macOS/Linux shell with Windows-adaptation note), the exact setup/run commands from T006–T007, an explicit statement that cloud deployment comes in a later chapter, and a cleanup note pointing forward (FR-006; constitution V; research.md D8)
+- [x] T017 [P] [US2] Write `docs/01-scaffold-project.md`: explain every executed command (T001, T003, T005–T009) and every tracked file in plain language for readers with no prior Python or Azure experience; include the three edge cases evidenced in T009 and the harmless "Python 3.9 reached EOL" warning; embed the FR-009 programming-model facts (entry point `function_app.py`, decorator declarations, route `HttpExample`) (FR-007, FR-009; research.md D2/D8, Q1–Q3)
+- [x] T018 [P] [US2] Update `AGENTS.md` project-layout section to describe the actual v2 scaffold (entry point `function_app.py`; no `functions/` directory yet) while keeping the future target layout visible (FR-008; plan.md Phase 5; research.md D8)
+- [x] T019 [US2] Cross-check documentation completeness: compare the chapter's explained-file list against `git ls-files` so every tracked file at this stage is accounted for, and confirm every command shown in the chapter was actually executed in T001–T018 and produced the documented output (spec US2 acceptance scenarios 1–2; SC-003)
 
 **Checkpoint**: Documentation is complete and consistent with the repository.
 
