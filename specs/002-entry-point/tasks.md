@@ -79,8 +79,8 @@ Decision.
 
 **Purpose**: Execute quickstart.md end-to-end from a clean copy of tracked files.
 
-- [ ] T012 Clean-copy gate: `git archive HEAD | tar -x -C <tmpdir>` → venv → install → cp settings example → `func start` → run the full Scenario 2 matrix; all return contracted responses (SC-001)
-- [ ] T013 Consistency gates: excerpt-diff check (Scenario 3), answer-key vs live app (Scenario 4), `ruff check . && ruff format --check .` (Scenario 5), secrets regression scan (Scenario 6); append results to verification-log.md (SC-002, SC-004, SC-005)
-- [ ] T014 Kill any background hosts, verify port 7071 free, working tree committed on feature branch (constitution workflow §1)
+- [x] T012 Clean-copy gate: `git archive HEAD | tar -x -C <tmpdir>` → venv → install → cp settings example → `func start` → run the full Scenario 2 matrix; all return contracted responses (SC-001)
+- [x] T013 Consistency gates: excerpt-diff check (Scenario 3), answer-key vs live app (Scenario 4), `ruff check . && ruff format --check .` (Scenario 5), secrets regression scan (Scenario 6); append results to verification-log.md (SC-002, SC-004, SC-005)
+- [x] T014 Kill any background hosts, verify port 7071 free, working tree committed on feature branch (constitution workflow §1)
 
 **Checkpoint**: All gates green = feature done.

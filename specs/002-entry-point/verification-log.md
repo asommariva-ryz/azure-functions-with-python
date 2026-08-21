@@ -226,4 +226,96 @@ Host killed; verified `lsof -i :7071` empty and no orphan worker processes
 
 ## Phase 5 — final verification gate (definition of done)
 
-*(appended after the clean-copy gate runs)*
+Executed 2026-08-21 against a clean copy of committed `HEAD`
+(`git archive HEAD | tar -x` into an empty temp directory — exactly what a
+fresh `git clone` + checkout would contain), with its own fresh venv
+(`python3.11 -m venv .venv`, Python 3.11.16, `pip install -r requirements.txt`,
+`cp local.settings.json.example local.settings.json`).
+
+### Scenario 1 — clean setup → host serves both routes ✅
+
+Startup output from the clean copy (verbatim):
+
+```text
+Azure Functions Core Tools
+Core Tools Version:       4.13.0+dd0daba7f6fc9380ab5a74c37ad1c372740bee2e (64-bit)
+Function Runtime Version: 4.1051.300.26316
+
+[2026-08-21T15:00:10.922Z] Worker process started and initialized.
+
+Functions:
+
+	Greet:  http://localhost:7071/api/greet/{name}
+
+	HttpExample:  http://localhost:7071/api/HttpExample
+
+For detailed output, run func with --verbose flag.
+```
+
+### Scenario 2 — route matrix from the clean copy ✅
+
+| # | Request | Observed | Contract |
+|---|---------|----------|----------|
+| 1 | `GET /api/HttpExample?name=Tutorial` | 200 — `Hello, Tutorial. This HTTP triggered function executed successfully.` | ✅ match |
+| 2 | `GET /api/HttpExample` | 200 — `This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.` | ✅ match |
+| 3 | `GET /api/greet/Alice` | 200 — `Hello, Alice! This response came from the Greet function.` | ✅ match |
+| 4 | `GET /api/greet` | 404 — empty body (`Content-Length: 0`) | ✅ match |
+| 5 | `GET /api/nosuchroute` | 404 — empty body (`Content-Length: 0`) | ✅ match |
+| 6 | `GET /api/greet/Alice%20B` | 200 — `Hello, Alice B! This response came from the Greet function.` | ✅ match |
+
+### Scenario 3 — chapter excerpt fidelity ✅
+
+Scripted extraction of every fenced ```python block in
+`docs/02-entry-point.md` (7 blocks), each checked as a byte-exact contiguous
+substring of the clean copy's `function_app.py`:
+
+```text
+Found 7 python blocks in docs/02-entry-point.md
+Block 1: EXACT MATCH (271 chars)
+Block 2: EXACT MATCH (111 chars)
+Block 3: EXACT MATCH (130 chars)
+Block 4: EXACT MATCH (125 chars)
+Block 5: EXACT MATCH (200 chars)
+Block 6: EXACT MATCH (373 chars)
+Block 7: EXACT MATCH (146 chars)
+```
+
+### Scenario 4 — self-check answer key vs live app ✅
+
+Each chapter self-check request executed against the clean-copy host; every
+observed response matches the chapter's answer key:
+
+| Chapter answer key item | Request made | Observed | Match |
+|-------------------------|--------------|----------|-------|
+| 1. Greet answers `/api/greet/Priya`: `200`, `Hello, Priya! This response came from the Greet function.` | same URL | 200, identical body | ✅ |
+| 2. `%20` decodes: `/api/greet/Priya%20Pan` → `200`, `Hello, Priya Pan! This response came from the Greet function.` | same URL | 200, identical body | ✅ |
+| 3. `/api/greet` without name → `404`, empty body, **no** `Executing 'Functions.…'` log line | same URL | 404, `Content-Length: 0`; host log shows no Executing line for it (only the two preceding Greet requests logged) | ✅ |
+
+### Scenario 5 — lint/format gates ✅
+
+Run inside the clean copy (with `requirements-dev.txt` installed):
+
+```text
+ruff check .          → All checks passed!
+ruff format --check . → 37 files already formatted
+```
+
+Both exit 0 (`docs/` excluded via `ruff.toml`; `function_app.py` included and
+clean).
+
+### Scenario 6 — secrets hygiene regression ✅
+
+In the real repository: `git status --short` → empty (nothing uncommitted,
+nothing staged); `git ls-files` contains no `local.settings.json` / `.env`;
+`git check-ignore local.settings.json` confirms the real settings file stays
+ignored.
+
+### Cleanup after Phase 5 ✅
+
+Clean-copy host killed; verified port 7071 free (`lsof -i :7071` empty) and no
+orphan worker processes (`pgrep -fl "worker.py|func start|WebHost"` → no
+matches). Temp probe/clean directories deleted with the temp folder.
+
+**Result: all five quickstart scenarios green — feature done at the
+verification-gate level defined by plan.md Phase 5.**
+
