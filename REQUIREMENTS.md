@@ -14,7 +14,7 @@ included with live smoke test and scripted cleanup (constitution gates).
 | ID | Description | Depends on | Status | Notes |
 |----|-------------|------------|--------|-------|
 | REQ-01 | Scaffold the Azure Functions Python project (`func init`, pinned Python runtime, venv, `requirements.txt`, `.gitignore`, README skeleton); template HTTP function runs locally via `func start` | — | done | v2 model confirmed (function_app.py + decorators); HttpExample template; gates: ruff + smoke + secrets all green; merged to develop (eb7ce58) |
-| REQ-02 | Tutorial chapter: Python entry point & programming model — `function_app.py`, decorators, routing, how the host loads the app | REQ-01 | pending | Beginner-level explanations, no prior Python/Azure assumed |
+| REQ-02 | Tutorial chapter: Python entry point & programming model — `function_app.py`, decorators, routing, how the host loads the app | REQ-01 | done | Greet handler added (greet/{name}); docs/02-entry-point.md; 7/7 excerpts byte-exact; gates green; merged to develop (96f504f) |
 | REQ-03 | Configuration & settings: `local.settings.json`, environment variables, reading settings in code, committed sample config pattern | REQ-01 | pending | Constitution: real values never committed; sample/example files are |
 | REQ-04 | Local testing & debugging: `func start` workflows, curl smoke checks, VS Code debug config, pytest unit tests for functions | REQ-01, REQ-02 | pending | pytest runner |
 | REQ-05 | REST API chapter: multiple HTTP endpoints (GET/POST, path/query params, JSON bodies, status codes, error handling) around a small in-memory demo domain | REQ-02, REQ-04 | pending | No database — simplicity principle |
