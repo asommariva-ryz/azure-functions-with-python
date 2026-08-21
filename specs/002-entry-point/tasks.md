@@ -71,7 +71,7 @@ Decision.
 
 ## Phase 4: Keep the README Accurate
 
-- [ ] T011 Edit `README.md`: add chapter-02 row to the "what this teaches" table and extend the run/smoke-check section with the greet URL example; touch nothing else; every README-documented route returns its documented response (FR-008)
+- [x] T011 Edit `README.md`: add chapter-02 row to the "what this teaches" table and extend the run/smoke-check section with the greet URL example; touch nothing else; every README-documented route returns its documented response (FR-008)
 
 ---
 
