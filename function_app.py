@@ -29,3 +29,11 @@ def HttpExample(req: func.HttpRequest) -> func.HttpResponse:
             "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.",
             status_code=200,
         )
+
+
+@app.route(route="greet/{name}", auth_level=func.AuthLevel.ANONYMOUS)
+def Greet(req: func.HttpRequest) -> func.HttpResponse:
+    name = req.route_params.get("name")
+    return func.HttpResponse(
+        f"Hello, {name}! This response came from the Greet function."
+    )
