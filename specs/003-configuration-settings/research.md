@@ -35,6 +35,7 @@ function plus one stdlib import:
 ```python
 import os
 
+
 @app.route(route="configured-greeting", auth_level=func.AuthLevel.ANONYMOUS)
 def ConfiguredGreeting(req: func.HttpRequest) -> func.HttpResponse:
     word = os.environ.get("GreetingWord", "Hello")
