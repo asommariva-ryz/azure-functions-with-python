@@ -10,6 +10,7 @@ the [chapters](docs/).
 | Chapter | What you learn |
 |---------|----------------|
 | [01 — Scaffold the project](docs/01-scaffold-project.md) | Create an Azure Functions project with the official CLI, run an HTTP function locally, and understand every file that was generated |
+| [02 — Inside the entry point](docs/02-entry-point.md) | Read `function_app.py` line by line, add a second HTTP function by hand, and watch routes map URLs to handlers |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
 one building on the previous chapter's working project.
@@ -57,6 +58,15 @@ curl "http://localhost:7071/api/HttpExample?name=YourName"
 ```
 
 You should see: `Hello, YourName. This HTTP triggered function executed successfully.`
+
+The app has a second function from chapter 02 onward — try the route with a
+name in the path:
+
+```bash
+curl "http://localhost:7071/api/greet/YourName"
+```
+
+You should see: `Hello, YourName! This response came from the Greet function.`
 
 Stop the host with `Ctrl-C`.
 
