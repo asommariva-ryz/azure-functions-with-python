@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Node (opencode tooling, azurite)
+node_modules/
+
+# Secrets & local config (examples ARE committed)
+local.settings.json
+.env
+
+# Azurite local data
+azurite/
+__azurite_db*__.json
+__blobstorage*/
+__queuestorage*/
+
+# OS noise
+.DS_Store
