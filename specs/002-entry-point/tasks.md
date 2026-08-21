@@ -36,9 +36,9 @@ Decision.
 
 **Purpose**: Make routing demonstrable: exactly one minimal addition (`Greet`, route `greet/{name}`) below the byte-identical `HttpExample`.
 
-- [ ] T001 Edit `function_app.py`: append the `Greet` handler exactly as designed in research.md D1/D8 (route `greet/{name}`, reads `req.route_params["name"]`, response self-identifies the answering handler); leave `HttpExample` byte-identical (FR-004, research D1)
-- [ ] T002 Run `ruff check . && ruff format --check .`; both must pass with zero errors (FR-009, SC-004)
-- [ ] T003 Confirm no other file changed: `git status --short` lists only `function_app.py` (plan.md Project Structure)
+- [x] T001 Edit `function_app.py`: append the `Greet` handler exactly as designed in research.md D1/D8 (route `greet/{name}`, reads `req.route_params["name"]`, response self-identifies the answering handler); leave `HttpExample` byte-identical (FR-004, research D1)
+- [x] T002 Run `ruff check . && ruff format --check .`; both must pass with zero errors (FR-009, SC-004)
+- [x] T003 Confirm no other file changed: `git status --short` lists only `function_app.py` (plan.md Project Structure)
 
 **Checkpoint**: Entry point has two functions; lint green; nothing else touched.
 
