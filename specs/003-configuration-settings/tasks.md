@@ -60,9 +60,9 @@ Single Azure Functions project at repository root: `function_app.py`,
 
 **Purpose**: The deliverable — beginner chapter grounded strictly in Phases 1–2 observations.
 
-- [ ] T008 Write `docs/03-configuration.md` sections covering: concepts defined at/before first use (app setting, environment variable, connection string); mechanism walkthrough Values → env vars → `os.environ.get` using ConfiguredGreeting; restart semantics taught explicitly; cloud mapping paragraph (app settings, conceptual only, no resources); connection strings incl. observed `ConnectionStrings:<Alias>` env-var naming; python excerpts copied byte-for-byte from committed `function_app.py` (FR-001, FR-005, US2)
-- [ ] T009 Write chapter edge-case section as observed: empty string ⇒ default (D5), invalid JSON with verbatim message + fix (D6), missing Values (D7), gitignore-vs-tracked lesson with un-track instructions (spec edge case 3), shell precedence note (D9) (US2)
-- [ ] T010 Write self-check exercise + answer key solvable from the chapter alone; verify key matches live behavior before committing (FR-006, SC-005)
+- [x] T008 Write `docs/03-configuration.md` sections covering: concepts defined at/before first use (app setting, environment variable, connection string); mechanism walkthrough Values → env vars → `os.environ.get` using ConfiguredGreeting; restart semantics taught explicitly; cloud mapping paragraph (app settings, conceptual only, no resources); connection strings incl. observed `ConnectionStrings:<Alias>` env-var naming; python excerpts copied byte-for-byte from committed `function_app.py` (FR-001, FR-005, US2)
+- [x] T009 Write chapter edge-case section as observed: empty string ⇒ default (D5), invalid JSON with verbatim message + fix (D6), missing Values (D7), gitignore-vs-tracked lesson with un-track instructions (spec edge case 3), shell precedence note (D9) (US2)
+- [x] T010 Write self-check exercise + answer key solvable from the chapter alone; verify key matches live behavior before committing (FR-006, SC-005)
 
 **Checkpoint**: Chapter complete; excerpts exact; answer key verified live.
 
@@ -70,7 +70,7 @@ Single Azure Functions project at repository root: `function_app.py`,
 
 ## Phase 4: README Accuracy
 
-- [ ] T011 Edit `README.md`: add chapter-03 row to "What this teaches (so far)" table; add `/api/configured-greeting` curl example with expected default response to run/smoke-check section; touch nothing else (FR-008)
+- [x] T011 Edit `README.md`: add chapter-03 row to "What this teaches (so far)" table; add `/api/configured-greeting` curl example with expected default response to run/smoke-check section; touch nothing else (FR-008)
 
 ---
 

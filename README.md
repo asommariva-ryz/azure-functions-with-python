@@ -11,6 +11,7 @@ the [chapters](docs/).
 |---------|----------------|
 | [01 — Scaffold the project](docs/01-scaffold-project.md) | Create an Azure Functions project with the official CLI, run an HTTP function locally, and understand every file that was generated |
 | [02 — Inside the entry point](docs/02-entry-point.md) | Read `function_app.py` line by line, add a second HTTP function by hand, and watch routes map URLs to handlers |
+| [03 — Configuration & settings](docs/03-configuration.md) | Feed behavior from `local.settings.json` through environment variables, learn restart semantics, and keep secrets out of git |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
 one building on the previous chapter's working project.
@@ -67,6 +68,16 @@ curl "http://localhost:7071/api/greet/YourName"
 ```
 
 You should see: `Hello, YourName! This response came from the Greet function.`
+
+From chapter 03 onward there is a third function whose greeting word comes
+from configuration (`GreetingWord` in `local.settings.json`):
+
+```bash
+curl "http://localhost:7071/api/configured-greeting"
+```
+
+You should see: `CHANGE_ME! This response came from the ConfiguredGreeting function.`
+(the value from your settings file — `Hello` if the setting is absent).
 
 Stop the host with `Ctrl-C`.
 
