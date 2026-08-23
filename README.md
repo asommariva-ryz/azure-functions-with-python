@@ -86,6 +86,19 @@ From chapter 04 onward there is a pytest unit test suite: run `pytest` from the
 project root and expect 8 tests across 3 modules to pass (ruff green, func start
 smoke check green).
 
+From chapter 05 onward there is a minimal REST API with two functions around a
+small in-memory demo domain:
+
+```bash
+curl "http://localhost:7071/api/tasks"
+```
+Returns the current task list (JSON array).
+
+```bash
+curl -X POST "http://localhost:7071/api/tasks" -H "Content-Type: application/json" -d '{"title":"Buy milk"}'
+```
+Creates a new task (JSON body, status 201).
+
 From chapter 06 onward there is a fourth function that demonstrates a real third-party package:
 
 ```bash
