@@ -12,6 +12,7 @@ the [chapters](docs/).
 | [01 — Scaffold the project](docs/01-scaffold-project.md) | Create an Azure Functions project with the official CLI, run an HTTP function locally, and understand every file that was generated |
 | [02 — Inside the entry point](docs/02-entry-point.md) | Read `function_app.py` line by line, add a second HTTP function by hand, and watch routes map URLs to handlers |
 | [03 — Configuration & settings](docs/03-configuration.md) | Feed behavior from `local.settings.json` through environment variables, learn restart semantics, and keep secrets out of git |
+| [04 — Testing & debugging locally](docs/04-local-testing-and-debugging.md) | Run `func start` with curl smoke checks, debug with VS Code `launch.json`, and 8 pytest tests across 3 modules |
 | [06 — Third-party dependencies](docs/06-third-party.md) | Add a real third-party package (`requests`) from PyPI, update `requirements.txt`, and demonstrate the package's functionality inside an Azure Functions handler |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
@@ -79,6 +80,10 @@ curl "http://localhost:7071/api/configured-greeting"
 
 You should see: `CHANGE_ME! This response came from the ConfiguredGreeting function.`
 (the value from your settings file — `Hello` if the setting is absent).
+
+From chapter 04 onward there is a pytest unit test suite: run `pytest` from the
+project root and expect 8 tests across 3 modules to pass (ruff green, func start
+smoke check green).
 
 From chapter 06 onward there is a fourth function that demonstrates a real third-party package:
 
