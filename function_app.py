@@ -1,9 +1,7 @@
-import json
 import logging
 import os
 
 import azure.functions as func
-import requests
 
 logger = logging.getLogger(__name__)
 
@@ -50,28 +48,43 @@ def ConfiguredGreeting(req: func.HttpRequest) -> func.HttpResponse:
     )
 
 
-@app.route(route="external-data", auth_level=func.AuthLevel.ANONYMOUS)
-def ExternalData(req: func.HttpRequest) -> func.HttpResponse:
-    try:
-        response = requests.get("https://httpbin.org/get", timeout=5)
-        data = response.json()
-        return func.HttpResponse(
-            json.dumps(
-                {
-                    "source": "requests",
-                    "fetched": data,
-                }
-            ),
-            mimetype="application/json",
-        )
-    except requests.exceptions.RequestException as e:
-        return func.HttpResponse(
-            json.dumps(
-                {
-                    "source": "requests",
-                    "error": str(e),
-                }
-            ),
-            mimetype="application/json",
-            status_code=200,
-        )
+@app.queue_trigger(
+    arg_name="msg", queue_name="outgoing", connection="AzureWebJobsStorage"
+)
+def QueueExample(msg) -> None:
+    """Queue trigger function that reads messages from the queue.
+
+    Logs the message body and demonstrates the binding.
+    """
+    logging.getLogger(__name__).info(
+        "Python queue trigger processed a queue item: %s", msg.get_body()
+    )
+
+
+# REQ-07: Triggers & bindings
+# Timer trigger: fires every 5 minutes
+TIMER_SCHEDULE = "0 */5 * * * "
+
+
+@app.timer_trigger(schedule=TIMER_SCHEDULE, arg_name="myTimer")
+def TimerExample(myTimer) -> None:
+    """Timer trigger that fires every 5 minutes.
+
+    Writes a message to an Azure Queue storage output binding
+    and a blob to Azure Blob storage.
+    """
+    logging.getLogger(__name__).info(
+        "Timer trigger function ran at %s", myTimer.schedule_status
+    )
+
+    # Write a message to the queue storage output binding
+    msg = func.Out[func.Queue("outgoing")].set(
+        "trigger-fired-at-" + myTimer.schedule_status
+    )
+    logging.getLogger(__name__).info("Queue message set: %s", msg)
+
+    # Write a blob to the blob storage output binding
+    blob = func.Out[func.Blob("samples-workitems/{rand-guid}")].set(
+        "trigger-fired-at-" + myTimer.schedule_status
+    )
+    logging.getLogger(__name__).info("Blob set: %s", blob)
