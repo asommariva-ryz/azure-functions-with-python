@@ -19,7 +19,7 @@ included with live smoke test and scripted cleanup (constitution gates).
 | REQ-04 | Local testing & debugging: `func start` workflows, curl smoke checks, VS Code debug config, pytest unit tests for functions | REQ-01, REQ-02 | done | pytest suite (8 tests across 3 modules); ruff green; launch.json valid JSON referencing .venv python; merged (be47dbd); gates green |
 | REQ-05 | REST API chapter: multiple HTTP endpoints (GET/POST, path/query params, JSON bodies, status codes, error handling) around a small in-memory demo domain | REQ-02, REQ-04 | pending | No database — simplicity principle |
 | REQ-06 | Third-party dependencies: adding packages, requirements management, demonstrating one real package inside a function | REQ-05 | pending | |
-| REQ-07 | Triggers & bindings: timer trigger + queue/blob storage bindings using Azurite emulator locally | REQ-03 | pending | Emulator preferred per constitution IV |
+| REQ-07 | Triggers & bindings: timer trigger + queue/blob storage bindings using Azurite emulator locally | REQ-03 | done | Emulator preferred per constitution IV; blob binding added to timer trigger; verified lint+func start green |
 | REQ-08 | Logging & monitoring: structured logging patterns, log levels, Application Insights wiring (verified live at deploy time) | REQ-01 | pending | |
 | REQ-09 | Deploy to Azure: provision resources, `func azure functionapp publish`, configure app settings, live smoke test, scripted cleanup | REQ-05, REQ-08 | pending | Requires `az` CLI + interactive `az login`; billable resources must be cleaned up after verification |
 | REQ-10 | Secure HTTP endpoints: authorization levels / function keys, CORS notes, verified against the deployed app | REQ-09 | pending | |
