@@ -12,7 +12,7 @@ the [chapters](docs/).
 | [01 — Scaffold the project](docs/01-scaffold-project.md) | Create an Azure Functions project with the official CLI, run an HTTP function locally, and understand every file that was generated |
 | [02 — Inside the entry point](docs/02-entry-point.md) | Read `function_app.py` line by line, add a second HTTP function by hand, and watch routes map URLs to handlers |
 | [03 — Configuration & settings](docs/03-configuration.md) | Feed behavior from `local.settings.json` through environment variables, learn restart semantics, and keep secrets out of git |
-| [05 — REST API endpoints](docs/05-rest-api.md) | Define multiple HTTP routes, read JSON bodies, return JSON responses with status codes, handle validation errors, use query parameters to filter results |
+| [06 — Third-party dependencies](docs/06-third-party.md) | Add a real third-party package (`requests`) from PyPI, update `requirements.txt`, and demonstrate the package's functionality inside an Azure Functions handler |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
 one building on the previous chapter's working project.
@@ -80,25 +80,15 @@ curl "http://localhost:7071/api/configured-greeting"
 You should see: `CHANGE_ME! This response came from the ConfiguredGreeting function.`
 (the value from your settings file — `Hello` if the setting is absent).
 
+From chapter 06 onward there is a fourth function that demonstrates a real third-party package:
+
+```bash
+curl "http://localhost:7071/api/external-data"
+```
+
+You should see: a JSON payload sourced from the `requests` package (see chapter 06 for the full response format).
+
 Stop the host with `Ctrl-C`.
-
-Run the test suite:
-
-```bash
-pytest
-```
-
-From chapter 05 onward, two more functions provide a minimal REST API:
-
-```bash
-curl "http://localhost:7071/api/tasks"
-```
-Returns the current task list (JSON array).
-
-```bash
-curl -X POST "http://localhost:7071/api/tasks" -H "Content-Type: application/json" -d '{"title":"Buy milk"}'
-```
-Creates a new task (JSON body, status 201).
 
 ## Cloud deployment
 

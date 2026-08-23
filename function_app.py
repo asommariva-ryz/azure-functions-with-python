@@ -1,14 +1,11 @@
 import json
 import logging
 import os
-from datetime import datetime, timezone
 
 import azure.functions as func
+import requests
 
 logger = logging.getLogger(__name__)
-
-# Shared in-memory task store (constitution IV: ephemeral, lost when host stops)
-_TASK_STORE: list = []
 
 app = func.FunctionApp()
 
@@ -53,63 +50,28 @@ def ConfiguredGreeting(req: func.HttpRequest) -> func.HttpResponse:
     )
 
 
-@app.route(route="tasks", methods=["GET"], auth_level=func.AuthLevel.ANONYMOUS)
-def ListTasks(req: func.HttpRequest) -> func.HttpResponse:
-    """GET /api/tasks — return the in-memory task list.
-
-    Optional query param ?filter=completed returns only completed tasks.
-    """
-    tasks = _TASK_STORE
-
-    # Apply filter if present: ?filter=completed → only completed tasks
-    filter_completed = req.params.get("filter")
-    if filter_completed is not None:
-        tasks = [t for t in tasks if t.get("completed") is True]
-
-    return func.HttpResponse(
-        json.dumps(tasks),
-        status_code=200,
-        mimetype="application/json",
-    )
-
-
-@app.route(route="tasks", methods=["POST"], auth_level=func.AuthLevel.ANONYMOUS)
-def CreateTask(req: func.HttpRequest) -> func.HttpResponse:
-    """POST /api/tasks — create a new task from a JSON body.
-
-    Required JSON body: { "title": "string", "completed": bool (optional, default false) }
-    Returns 201 with the created task, or 400 if title is missing or empty.
-    """
+@app.route(route="external-data", auth_level=func.AuthLevel.ANONYMOUS)
+def ExternalData(req: func.HttpRequest) -> func.HttpResponse:
     try:
-        body = req.get_json()
-    except (ValueError, TypeError):
+        response = requests.get("https://httpbin.org/get", timeout=5)
+        data = response.json()
         return func.HttpResponse(
-            json.dumps({"error": "Invalid JSON body"}),
-            status_code=400,
+            json.dumps(
+                {
+                    "source": "requests",
+                    "fetched": data,
+                }
+            ),
             mimetype="application/json",
         )
-
-    title = body.get("title") if body else None
-    if not title:
+    except requests.exceptions.RequestException as e:
         return func.HttpResponse(
-            json.dumps({"error": "Missing required field: title"}),
-            status_code=400,
+            json.dumps(
+                {
+                    "source": "requests",
+                    "error": str(e),
+                }
+            ),
             mimetype="application/json",
+            status_code=200,
         )
-
-    completed = body.get("completed", False) if body else False
-    task_id = str(len(_TASK_STORE) + 1)
-    created_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-    task = {
-        "id": task_id,
-        "title": title,
-        "completed": completed,
-        "created_at": created_at,
-    }
-    _TASK_STORE.append(task)
-
-    return func.HttpResponse(
-        json.dumps(task),
-        status_code=201,
-        mimetype="application/json",
-    )
