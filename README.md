@@ -13,8 +13,9 @@ the [chapters](docs/).
 | [02 — Inside the entry point](docs/02-entry-point.md) | Read `function_app.py` line by line, add a second HTTP function by hand, and watch routes map URLs to handlers |
 | [03 — Configuration & settings](docs/03-configuration.md) | Feed behavior from `local.settings.json` through environment variables, learn restart semantics, and keep secrets out of git |
 | [04 — Testing & debugging locally](docs/04-local-testing-and-debugging.md) | Run `func start` with curl smoke checks, debug with VS Code `launch.json`, and 8 pytest tests across 3 modules |
-| [07 — Triggers & bindings](docs/07-triggers-and-bindings.md) | Timer trigger + queue/blob storage bindings using Azurite emulator locally |
+| [05 — REST API endpoints](docs/05-rest-api.md) | Multiple HTTP endpoints (GET/POST, path/query params, JSON bodies, status codes, error handling) around a small in-memory demo domain |
 | [06 — Third-party dependencies](docs/06-third-party.md) | Add a real third-party package (`requests`) from PyPI, update `requirements.txt`, and demonstrate the package's functionality inside an Azure Functions handler |
+| [07 — Triggers & bindings](docs/07-triggers-and-bindings.md) | Timer trigger + queue/blob storage bindings using Azurite emulator locally |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
 one building on the previous chapter's working project.
