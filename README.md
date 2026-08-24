@@ -16,6 +16,7 @@ the [chapters](docs/).
 | [05 — REST API endpoints](docs/05-rest-api.md) | Multiple HTTP endpoints (GET/POST, path/query params, JSON bodies, status codes, error handling) around a small in-memory demo domain |
 | [06 — Third-party dependencies](docs/06-third-party.md) | Add a real third-party package (`requests`) from PyPI, update `requirements.txt`, and demonstrate the package's functionality inside an Azure Functions handler |
 | [07 — Triggers & bindings](docs/07-triggers-and-bindings.md) | Timer trigger + queue/blob storage bindings using Azurite emulator locally |
+| [08 — Logging & monitoring](docs/08-logging-and-monitoring.md) | Structured logging patterns, log levels, Application Insights wiring (verified live at deploy time) |
 
 Later chapters will add storage, timers, deployment to Azure, and more — each
 one building on the previous chapter's working project.
@@ -107,6 +108,20 @@ curl "http://localhost:7071/api/external-data"
 ```
 
 You should see: a JSON payload sourced from the `requests` package (see chapter 06 for the full response format).
+
+From chapter 08 onward there is structured logging and Application Insights wiring:
+
+- **Structured log format**: `[ISOtimestamp] LEVEL - Function: <func_name> - Correl: <correlation_id> - <message>` — consistent across all handlers; every log statement includes timestamp, level, function name, and optional correlation ID for trace correlation
+- **Log levels**: Configurable via `LOG_LEVEL` environment variable (default: `INFO`); supports `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`
+- **Correlation ID**: UUID generated per function execution via `set_correlation_id()`; propagates through all log statements, enabling trace correlation across related function calls in production
+- **Application Insights**: After deployment, all log entries appear in the Azure portal's Application Insights dashboard within 5 seconds; exception stack traces and correlation IDs are captured; instrumentation key is read from application settings (never hard-coded in source)
+
+```bash
+curl "http://localhost:7071/api/HttpExample?name=YourName"
+```
+Returns the usual response, and the request log entry is visible in Application Insights within seconds.
+
+From chapter 08 onward the `LOG_LEVEL` environment variable controls which log messages are emitted (see chapter 08 for details).
 
 From chapter 07 onward there are two additional functions that demonstrate triggers & bindings:
 
